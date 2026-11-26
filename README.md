@@ -1,47 +1,33 @@
 # Lyon 2 NoSQL Tutorial
 
-Contains instructions to install and use `redis`, `mongo` and `OrientDB`, and uses `Jupyter notebook` to interact with the databases in Python or shell.
+Jupyter notebooks to learn Redis, MongoDB and OrientDB from Python. The setup guide is on the [tutorials site](https://andfanilo.github.io/lyon2/nosql/).
 
 ## Prerequisites
 
-- Anaconda
-- Docker Desktop (make sure to reinstall Docker Desktop so the `docker` command line works)
+- Git
+- [uv](https://docs.astral.sh/uv/getting-started/installation/)
+- Docker Desktop, with `docker compose` working from the command line
 
-### Setup the conda environment
+## Run the tutorial
 
-Remember to use the `Anaconda Powershell` prompt at the root of your project.
-
-```
-conda create -n nosql python=3.7
-conda activate nosql
-conda install -c anaconda mongo-tools
-pip install jupyter jupyterlab redis pymongo
-```
-
-To run your jupyter notebook: `jupyter notebook` or `jupyter lab`
-
-### Run Redis
-
-In a separate command line prompt:
-
-```
-docker run -it --rm --name some-redis -p 6379:6379 redis
+```bash
+git clone https://github.com/andfanilo/lyon2-nosql
+cd lyon2-nosql
+uv sync
+docker compose up -d
+uv run jupyter lab
 ```
 
-### Run MongoDB
+`docker compose up -d` starts Redis on port 6379, MongoDB on port 27017, and OrientDB on ports 2424 and 2480 in the background. Open the notebooks in `notebooks/` in order.
 
-In a separate command line prompt:
+Stop the databases with `docker compose down`. It deletes their data.
 
-```
-docker run -it --rm --name some-mongo -p 27017:27017 mongo:4
-```
+## Import data into MongoDB
 
-### Run OrientDB
+The `mongo` container sees the `data` folder as `/data/import`. Run `mongoimport` inside the container:
 
-In a separate command line prompt:
-
-```
-docker run -it --rm --name some-orientdb -p 2424:2424 -p 2480:2480 -e ORIENTDB_ROOT_PASSWORD=root orientdb:2.2
+```bash
+docker compose exec mongo mongoimport --db MovieLens --collection movies --file /data/import/movielens_movies.json
 ```
 
 ## Contributions

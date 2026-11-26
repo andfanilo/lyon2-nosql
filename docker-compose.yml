@@ -1,0 +1,21 @@
+services:
+
+  redis:
+    image: redis:8
+    ports:
+      - 6379:6379
+
+  mongo:
+    image: mongo:8
+    ports:
+      - 27017:27017
+    volumes:
+      - ./data:/data/import:ro
+
+  orientdb:
+    image: orientdb:2.2
+    ports:
+      - 2424:2424
+      - 2480:2480
+    environment:
+      ORIENTDB_ROOT_PASSWORD: root

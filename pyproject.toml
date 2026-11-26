@@ -1,0 +1,10 @@
+[project]
+name = "lyon2-nosql"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "jupyterlab>=4.6.6",
+    "pymongo>=4.20.2",
+    "pyorient>=1.5.5",
+    "redis>=8.2.0",
+]
